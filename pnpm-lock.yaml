@@ -243,8 +243,8 @@ importers:
         specifier: ^7.4.13
         version: 7.4.13(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       astro-heroicons:
-        specifier: 2.1.5-1
-        version: 2.1.5-1
+        specifier: 2.2.0
+        version: 2.2.0
       cached-factory:
         specifier: ^0.3.0
         version: 0.3.0
@@ -2715,8 +2715,8 @@ packages:
     resolution: {integrity: sha512-WavQUarfgwSbpCq4xsdcIBdX5KArfI2d6DD8EIloJIMthnB1508iNpx4C77EhUyMd03LpEt8HAPzwF/cG0V39g==}
     engines: {node: ^22.22.3 || ^24.16.0 || >=26.3.0}
 
-  astro-heroicons@2.1.5-1:
-    resolution: {integrity: sha512-Ciy8T7YkH+ZIIUR6czHH8FG/tpI1jGpbUQhlRjB0bi9FTy3gZ1YoQqNhteGeZQHmak+t1GTwfr3b/Vv5ls7Wiw==}
+  astro-heroicons@2.2.0:
+    resolution: {integrity: sha512-sUqzihFuBbBvFDzgHEUPX/TBvS2eTfymU6Zeoqa9DpAAmNOc6nEcgEdYBt3YMd1CE6u9JlNEjvSUYisE51jYSA==}
 
   astro@7.4.13:
     resolution: {integrity: sha512-tcpMXEB9jypYzbnzT/g6yxL0jRkFlj3WsvxcWgsxRjPBUE6r81qLo/7kN5GMWz6hC7spzrg6fvCeL2HG0Bl68g==}
@@ -8546,7 +8546,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  astro-heroicons@2.1.5-1: {}
+  astro-heroicons@2.2.0: {}
 
   astro@7.4.13(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
