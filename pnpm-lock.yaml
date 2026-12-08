@@ -358,8 +358,8 @@ importers:
         version: 4.165.0(@cloudflare/workers-types@5.20261120.1)(@types/node@26.6.6)
     devDependencies:
       create-typescript-app:
-        specifier: 2.87.23
-        version: 2.87.23(bingo-systems@0.9.1)(supports-color@10.2.2)(typescript@6.0.3)
+        specifier: 2.89.0
+        version: 2.89.0(bingo-systems@0.9.1)(supports-color@10.2.2)(typescript@6.0.3)
       jiti:
         specifier: 2.7.0
         version: 2.7.0
@@ -3012,8 +3012,8 @@ packages:
     resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
     engines: {node: '>=22'}
 
-  create-typescript-app@2.87.23:
-    resolution: {integrity: sha512-JzKQXDelqPeDjyQM2dM0dpiRa4y1id9Dz/vFAtdnpZc5YzPoTTfda+8LFtuqOiLkFi4mgx68kbJiBrDuR3bK+w==}
+  create-typescript-app@2.89.0:
+    resolution: {integrity: sha512-igstLNUyDXpKnI5bGXSKzi1WILGJpH6PFr+AtriY4tC8AmpFi3t/rO6/c6cph3Tv6Gdah3xjUGi5AM5XKL8+TQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -8913,7 +8913,7 @@ snapshots:
 
   cookie@2.0.2: {}
 
-  create-typescript-app@2.87.23(bingo-systems@0.9.1)(supports-color@10.2.2)(typescript@6.0.3):
+  create-typescript-app@2.89.0(bingo-systems@0.9.1)(supports-color@10.2.2)(typescript@6.0.3):
     dependencies:
       '@prettier/sync': 0.6.1(prettier@3.10.1)
       '@typescript-eslint/typescript-estree': 8.73.0(supports-color@10.2.2)(typescript@6.0.3)
