@@ -216,6 +216,5 @@
   ],
   "projectName": "dot-com",
   "projectOwner": "JoshuaKGoldberg",
-  "repoType": "github",
-  "commitConvention": "angular"
+  "repoType": "github"
 }
