@@ -10,7 +10,6 @@ title: "Speeding Up Centered Part 5: Emoji Processing"
 import lighthousePerformanceOverviewAfter from "~/assets/blog/lighthouse-performance-overview-after.png";
 import lighthousePerformanceOverviewBefore from "~/assets/blog/lighthouse-performance-overview-before.png";
 import lighthousePerformanceOverviewOriginal from "~/assets/blog/lighthouse-performance-overview-original.png";
-import lighthousePerformanceProfileAfterLongTask from "~/assets/blog/lighthouse-performance-profile-after-long-task.png";
 import lighthousePerformanceProfileBeforeLongTask from "~/assets/blog/lighthouse-performance-profile-before-long-task.png";
 import localhostCenteredLoadingSeconds from "~/assets/blog/localhost-centered-loading-seconds.webm";
 import sourceBeforeLineAnnotations from "~/assets/blog/source-before-line-annotations.png";
@@ -130,6 +129,7 @@ I used [patch-package](https://github.com/ds300/patch-package) to apply the chan
 The results were fantastic: an increase from 51 to 65% in the overall performance score!
 
 <LabeledImages
+	description="Lighthouse performance overviews. Note, too, the improvements in LCP, TBT, and Speed Index."
 	images={[
 		{
 			alt: "Lighthouse performance report of 51 (orange). 0.6 First Contentful Paint (green), 12.1s Largest Contentful Paint (red), 340ms Total Blocking Time (orange), 0.035 Cumulative Layout Shift (green), 5.4s Speed Index (red).",
@@ -140,7 +140,6 @@ The results were fantastic: an increase from 51 to 65% in the overall performanc
 			src: lighthousePerformanceOverviewAfter,
 		},
 	]}
-	description="Lighthouse performance overviews. Note, too, the improvements in LCP, TBT, and Speed Index."
 />
 
 I'm happy to say that Centered shipped the performance improvements in April of 2023 and [emoji-toolkit 8.0.0](https://github.com/joypixels/emoji-toolkit/releases/tag/8.0.0) released in August of 2023 with the performance fix.
@@ -153,6 +152,7 @@ Over the course of the series, I got to uncover some hilariously huge embedded m
 And -best of all- I got to work with Marvin Hagemeister on improving a slowdown in a popular open source library.
 
 <LabeledImages
+	description="Comparing the Lighthouse performance overview from before I started to how it looks now. An 1.8x improvement in overall score is not too shabby!"
 	images={[
 		{
 			alt: "Lighthouse performance report of 36 (orange). 0.6 First Contentful Paint (green), 17.6s Largest Contentful Paint (red), 1,020ms Total Blocking Time (orange), 0.007 Cumulative Layout Shift (green), 9.5s Speed Index (red).",
@@ -163,7 +163,6 @@ And -best of all- I got to work with Marvin Hagemeister on improving a slowdown 
 			src: lighthousePerformanceOverviewAfter,
 		},
 	]}
-	description="Comparing the Lighthouse performance overview from before I started to how it looks now. An 1.8x improvement in overall score is not too shabby!"
 />
 
 More work could of course be done to get that 65 score closer to 100, but that's a matter for someone else to take on.

@@ -12,14 +12,14 @@ title: "If I Wrote a Linter, Part 2: Developer Experience"
 import {
 	Tabs,
 	TabsList,
-	TabsTab,
 	TabsPanel,
+	TabsTab,
 } from "accessible-astro-components";
 
 import arnoldMagicSchoolBusMrFreeze from "~/assets/blog/arnold-magic-school-bus-mr-freeze.webm";
 import doYouWannaBuildALinter from "~/assets/blog/do-you-wanna-build-a-linter.webm";
-import elsaLetItGoStairs from "~/assets/blog/elsa-let-it-go-stairs.webm";
 import elsaFloorIcePillars from "~/assets/blog/elsa-floor-ice-pillars.webm";
+import elsaLetItGoStairs from "~/assets/blog/elsa-let-it-go-stairs.webm";
 import olafSnowAngelBliss from "~/assets/blog/olaf-snow-angel-bliss.webm";
 import vscodeESLintScreenshot from "~/assets/blog/vscode-eslint-screenshot.png";
 import vscodeTerminalESLintMockup from "~/assets/blog/vscode-terminal-eslint-mockup.png";
@@ -557,8 +557,8 @@ Here's a rough sketch of a starting TypeScript setup, compared to the closest ES
 
 <Tabs>
 	<TabsList aria-label="Linter">
-		<TabsTab id="config-tab1" controls="config-panel1" selected>If I Wrote a Linter</TabsTab>
-		<TabsTab id="config-tab2" controls="config-panel2">ESLint Equivalent</TabsTab>
+		<TabsTab controls="config-panel1" id="config-tab1" selected>If I Wrote a Linter</TabsTab>
+		<TabsTab controls="config-panel2" id="config-tab2">ESLint Equivalent</TabsTab>
 	</TabsList>
 	<TabsPanel id="config-panel1" labelledby="config-tab1" selected>
 
@@ -606,8 +606,8 @@ Here's a rough sketch that configures rules, ignores some files, and adds a plug
 
 <Tabs>
 	<TabsList aria-label="Linter">
-		<TabsTab id="rules-tab1" controls="rules-panel1" selected>If I Wrote a Linter</TabsTab>
-		<TabsTab id="rules-tab2" controls="rules-panel2">ESLint Equivalent</TabsTab>
+		<TabsTab controls="rules-panel1" id="rules-tab1" selected>If I Wrote a Linter</TabsTab>
+		<TabsTab controls="rules-panel2" id="rules-tab2">ESLint Equivalent</TabsTab>
 	</TabsList>
 	<TabsPanel id="rules-panel1" labelledby="rules-tab1" selected>
 
@@ -698,8 +698,8 @@ Here's how the config system would look for a repository that enables logical an
 
 <Tabs>
 	<TabsList aria-label="Linter">
-		<TabsTab id="settings-tab1" controls="settings-panel1" selected>If I Wrote a Linter</TabsTab>
-		<TabsTab id="settings-tab2" controls="settings-panel2">ESLint Equivalent</TabsTab>
+		<TabsTab controls="settings-panel1" id="settings-tab1" selected>If I Wrote a Linter</TabsTab>
+		<TabsTab controls="settings-panel2" id="settings-tab2">ESLint Equivalent</TabsTab>
 	</TabsList>
 	<TabsPanel id="settings-panel1" labelledby="settings-tab1" selected>
 
@@ -1005,14 +1005,6 @@ Dimitri also helped ideate the rich CLI output format and what to show in the di
 
 [^tseslint-issue-no-var-declarations]: [typescript-eslint/typescript-eslint#7941 Base rule extension: no-var configuration for declarations](https://github.com/typescript-eslint/typescript-eslint/issues/7941)
 
-[^tseslint-shared-configs]: [typescript-eslint > Users > Shared Configs](https://typescript-eslint.io/users/configs)
-
-[^tseslint-troubleshooting-performance-import]: [typescript-eslint Troubleshooting & FAQs > Typed Linting > Performance > `eslint-plugin-import`](https://typescript-eslint.io/troubleshooting/typed-linting/performance#eslint-plugin-import)
-
-[^tseslint-troubleshooting-performance-prettier]: [typescript-eslint Troubleshooting & FAQs > Typed Linting > Performance > `eslint-plugin-prettier`](https://typescript-eslint.io/troubleshooting/typed-linting/performance#eslint-plugin-prettier)
-
-[^tseslint-troubleshooting-performance-stylistic]: [typescript-eslint Troubleshooting & FAQs > Typed Linting > Performance > `@stylistic/ts/indent` and other stylistic rules rules](https://typescript-eslint.io/troubleshooting/typed-linting/performance#stylistictsindent-and-other-stylistic-rules-rules)
-
 [^tsslint-cli-reference]: [johnsoncodehk/tsslint#50 Include screenshot/gif of the CLI somewhere in this repo?](https://github.com/johnsoncodehk/tsslint/issues/50)
 
 [^typescript-pull-orta-cli-reference]: [Microsoft/TypeScript#49668 Compiler CLI output format update v2](https://github.com/microsoft/TypeScript/issues/45717)
@@ -1020,8 +1012,6 @@ Dimitri also helped ideate the rich CLI output format and what to show in the di
 [^vitest-cli-reference]: [Vitest Command Line Interface](https://vitest.dev/guide/cli)
 
 [^vitest-inline-snapshots]: [Vitest Inline Snapshots](https://vitest.dev/guide/snapshot.html#inline-snapshots)
-
-[^vscode-allow-diagnostics-messages-markdown-content]: [microsoft/vscode#54272](https://github.com/microsoft/vscode/issues/54272)
 
 [^vscode-eslint-issue-markdown-report]: [microsoft/vscode-eslint#1761 Support for markdown in the rule's message report](https://github.com/microsoft/vscode-eslint/issues/1761)
 
