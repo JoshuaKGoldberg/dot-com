@@ -9,8 +9,8 @@ title: "Definitely Formatted"
 
 import battleOfKoniggratz from "~/assets/blog/battle-of-koniggratz-wide.webp";
 import dieSeeschlachtBeiLissa from "~/assets/blog/die-seeschlacht-bei-lissa.webp";
-import prussiaDefeatsAustria from "~/assets/blog/prussia-defeats-austria.webp";
 import helmuthVonMoltkePortrait from "~/assets/blog/helmuth-von-moltke-portrait.webp";
+import prussiaDefeatsAustria from "~/assets/blog/prussia-defeats-austria.webp";
 import LabeledImage from "~/components/blog/mdx/LabeledImage.astro";
 
 Last year, I had the pleasure of leading a project to onboard the massive [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) repository to using a dedicated formatter, [dprint](https://dprint.dev), with some members of the TypeScript community and team.
@@ -24,8 +24,8 @@ It went through some twists and turns but I'm happy with how it all turned out.
 		"-Helmuth von Moltke",
 	]}
 	eager
-	src={helmuthVonMoltkePortrait}
 	original="https://commons.wikimedia.org/wiki/File:Conrad_Freyberg_Moltke.jpg"
+	src={helmuthVonMoltkePortrait}
 />
 
 ## Context
@@ -61,8 +61,8 @@ We could skip having to migrate the old TSLint formatting rules to the ESLint eq
 <LabeledImage
 	alt="Painting: Prussia defeats Austria at Koeniggratz, 3rd July, 1866, by Christian Sell"
 	description="The battle of Königgrätz, as won by Helmuth von Moltke. See earlier quote."
-	src={prussiaDefeatsAustria}
 	original="https://commons.wikimedia.org/wiki/File:Schlacht-bei-koeniggraetz-von-georg-bleibtreu.jpg"
+	src={prussiaDefeatsAustria}
 />
 
 ### Continuous Integration
@@ -228,8 +228,8 @@ You can see the tracking list of issues and PRs in [this discussion comment](htt
 <LabeledImage
 	alt="Painting: The battle of Königgrätz, 3rd July, 1866, by Georg Bleibtreu"
 	description="The battle of Königgrätz, as won by Helmuth von Moltke. See earlier quote."
-	src={battleOfKoniggratz}
 	original="https://en.wikipedia.org/wiki/Battle_of_K%C3%B6niggr%C3%A4tz#/media/File:Schlacht-bei-koeniggraetz-von-georg-bleibtreu.jpg"
+	src={battleOfKoniggratz}
 />
 
 It's expected when you make sweeping changes to any large repository -especially one with tens of thousands of files like DefinitelyTyped- that some things will go wrong in surprising ways.
@@ -288,8 +288,8 @@ We haven't seen that be a common pain point since this work went in.
 <LabeledImage
 	alt="Painting: Sea battle at Lissa, by Carl Frederik Sorensen."
 	description="Much like the Austrians at the naval Battle of Lissa, we were victorious."
-	src={dieSeeschlachtBeiLissa}
 	original="https://en.wikipedia.org/wiki/File:Die_Seeschlacht_bei_Lissa.jpg"
+	src={dieSeeschlachtBeiLissa}
 />
 
 ...it works! 🙌

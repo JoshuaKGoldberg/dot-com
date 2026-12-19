@@ -6,6 +6,7 @@ import jsdoc from "eslint-plugin-jsdoc";
 import jsonc from "eslint-plugin-jsonc";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import markdownLinks from "eslint-plugin-markdown-links";
+import * as mdx from "eslint-plugin-mdx";
 import n from "eslint-plugin-n";
 import packageJson from "eslint-plugin-package-json";
 import perfectionist from "eslint-plugin-perfectionist";
@@ -82,6 +83,31 @@ export default defineConfig(
 		rules: {
 			// https://github.com/eslint/markdown/issues/294
 			"markdown/no-missing-label-refs": "off",
+		},
+	},
+	{
+		extends: [
+			mdx.flat,
+			mdx.configs.native,
+			comments.recommended,
+			eslint.configs.recommended,
+			jsxA11y.flatConfigs.recommended,
+			perfectionist.configs["recommended-natural"],
+		],
+		files: ["**/*.mdx"],
+		languageOptions: { globals: { Fragment: "readonly" } },
+		rules: {
+			// Code blocks intentionally contain irregular whitespace in examples
+			"no-irregular-whitespace": "off",
+
+			// https://github.com/eslint/markdown/issues/294 (same false positive)
+			"mdx/no-undefined-references": "off",
+
+			// Prettier (with useTabs) aligns list item content to the tab stop
+			"mdx/list-item-indent": "off",
+
+			// Astro always links bare URLs (GFM), and MDX doesn't allow <url> links
+			"mdx/no-literal-urls": "off",
 		},
 	},
 	{
