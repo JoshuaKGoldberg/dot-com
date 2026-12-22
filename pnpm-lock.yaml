@@ -306,8 +306,8 @@ importers:
         specifier: ^9.1.7
         version: 9.1.7
       joshuakgoldberg:
-        specifier: ^0.26.0
-        version: 0.26.1
+        specifier: ^0.27.0
+        version: 0.27.0
       knip:
         specifier: ^6.0.0
         version: 6.45.1
@@ -4338,9 +4338,9 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  joshuakgoldberg@0.26.1:
-    resolution: {integrity: sha512-Q8jMZuMFezMMfYSG+udimdvGquF0bbH6w0//vix2Kavr9N/lyfGDoOcPvSG5DST98c6QI5IjNiW9+v2U4NwQpg==}
-    engines: {node: '>=18'}
+  joshuakgoldberg@0.27.0:
+    resolution: {integrity: sha512-53GsuxsdINi7dHKgeUsxxpDWkNJXBTpIIDAe/oqGCfP8sTviC51FMeoBliZVUYbavRS5Ua/o83aihjz2+6Bb+Q==}
+    engines: {node: '>=22'}
     hasBin: true
 
   js-tokens@4.0.0:
@@ -10917,7 +10917,7 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  joshuakgoldberg@0.26.1:
+  joshuakgoldberg@0.27.0:
     dependencies:
       chalk: 6.0.1
 
