@@ -1,6 +1,6 @@
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
-import { Tabs } from "@kobalte/core";
+import { Tabs } from "@kobalte/core/tabs";
 
 import styles from "./TabsList.module.css";
 

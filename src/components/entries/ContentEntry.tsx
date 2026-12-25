@@ -1,5 +1,7 @@
+import type { JSX } from "@solidjs/web";
+
 import { clsx } from "clsx";
-import { For, type JSX } from "solid-js";
+import { For } from "solid-js";
 
 import { Anchor } from "../Anchor";
 import { Text } from "../Text";
