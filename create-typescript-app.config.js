@@ -107,6 +107,40 @@ pnpm tsc --project worker
 							},
 						],
 					},
+					{
+						extends: [
+							"mdx.flat",
+							"mdx.configs.native",
+							"comments.recommended",
+							"eslint.configs.recommended",
+							"jsxA11y.flatConfigs.recommended",
+							'perfectionist.configs["recommended-natural"]',
+						],
+						files: ["**/*.mdx"],
+						languageOptions: { globals: { Fragment: "readonly" } },
+						rules: [
+							{
+								comment:
+									"Code blocks intentionally contain irregular whitespace in examples",
+								entries: { "no-irregular-whitespace": "off" },
+							},
+							{
+								comment:
+									"https://github.com/eslint/markdown/issues/294 (same false positive)",
+								entries: { "mdx/no-undefined-references": "off" },
+							},
+							{
+								comment:
+									"Prettier (with useTabs) aligns list item content to the tab stop",
+								entries: { "mdx/list-item-indent": "off" },
+							},
+							{
+								comment:
+									"Astro always links bare URLs (GFM), and MDX doesn't allow <url> links",
+								entries: { "mdx/no-literal-urls": "off" },
+							},
+						],
+					},
 				],
 				imports: [
 					{
@@ -116,6 +150,10 @@ pnpm tsc --project worker
 					{
 						source: { packageName: "eslint-plugin-jsx-a11y", version: "*" },
 						specifier: "jsxA11y",
+					},
+					{
+						source: { packageName: "eslint-plugin-mdx", version: "*" },
+						specifier: "* as mdx",
 					},
 					{
 						source: { packageName: "eslint-plugin-solid", version: "*" },
