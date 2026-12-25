@@ -1,5 +1,7 @@
-import { Tabs } from "@kobalte/core";
-import { createSignal, For, type JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
+
+import { Tabs } from "@kobalte/core/tabs";
+import { createSignal, For } from "solid-js";
 
 import { slugify } from "~/utils";
 
@@ -18,12 +20,12 @@ export function TabbedEntryCategories<Entry>(
 	props: TabbedEntryCategoriesProps<Entry>,
 ) {
 	const [hasChanged, setHasChanged] = createSignal(false);
-	const [selected, setSelected] = createSignal(
+	const [selected, setSelected] = createSignal(() =>
 		slugify(Object.keys(props.initialCategories)[1]),
 	);
 
 	return (
-		<Tabs.Root
+		<Tabs
 			onChange={(category) => {
 				setHasChanged(true);
 				setSelected(category);
@@ -52,6 +54,6 @@ export function TabbedEntryCategories<Entry>(
 					</Tabs.Content>
 				)}
 			</For>
-		</Tabs.Root>
+		</Tabs>
 	);
 }

@@ -1,7 +1,7 @@
 import type { MarkdownHeading } from "astro";
 
 import clsx from "clsx";
-import { createSignal, For, onCleanup, onMount } from "solid-js";
+import { createSignal, For, onSettled } from "solid-js";
 
 import { Squiggly } from "../Squiggly";
 import { Text } from "../Text";
@@ -102,12 +102,13 @@ export function TableOfContents(props: TableOfContentsProps) {
 		setActiveSlug(headings[headings.length - 1].id);
 	}
 
-	onMount(() => {
+	onSettled(() => {
 		updateActiveHeading();
 		addEventListener("scroll", updateActiveHeading, { passive: true });
-		onCleanup(() => {
+
+		return () => {
 			removeEventListener("scroll", updateActiveHeading);
-		});
+		};
 	});
 
 	return (

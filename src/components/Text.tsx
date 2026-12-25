@@ -1,6 +1,6 @@
+import { dynamic, type JSX } from "@solidjs/web";
 import { clsx } from "clsx";
-import { type JSX, splitProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { omit } from "solid-js";
 
 import styles from "./Text.module.css";
 
@@ -47,30 +47,32 @@ export type Tone = keyof typeof tones;
 export function Text<As extends keyof JSX.HTMLElementTags>(
 	props: TextProps<As>,
 ) {
-	const [knownProps, rest] = splitProps(props, [
+	const Tag = dynamic(() => props.as);
+	const rest = omit(
+		props,
 		"as",
 		"children",
+		"class",
 		"font",
 		"fontSize",
 		"fontWeight",
 		"tone",
-	]);
+	);
 
 	return (
 		// @ts-expect-error - Dynamic components in TypeScript are tough.
-		<Dynamic
-			component={props.as}
+		<Tag
 			{...rest}
 			class={clsx([
 				styles.text,
-				knownProps.font && fonts[knownProps.font],
-				knownProps.fontSize && fontSizes[knownProps.fontSize],
-				knownProps.fontWeight && fontWeights[knownProps.fontWeight],
-				knownProps.tone && tones[knownProps.tone],
-				rest.class,
+				props.font && fonts[props.font],
+				props.fontSize && fontSizes[props.fontSize],
+				props.fontWeight && fontWeights[props.fontWeight],
+				props.tone && tones[props.tone],
+				props.class,
 			])}
 		>
 			{props.children}
-		</Dynamic>
+		</Tag>
 	);
 }

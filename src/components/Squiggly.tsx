@@ -1,5 +1,7 @@
+import type { JSX } from "@solidjs/web";
+
 import clsx from "clsx";
-import { type JSX, splitProps } from "solid-js";
+import { omit } from "solid-js";
 
 import type { TextProps } from "./Text";
 
@@ -21,13 +23,13 @@ export type SquigglyVariant = "active" | "current" | "onHover";
 export function Squiggly<As extends keyof JSX.HTMLElementTags>(
 	props: SquigglyProps<As>,
 ) {
-	const [squigglyProps, textProps] = splitProps(props, ["variant"]);
+	const textProps = omit(props, "variant");
 
 	return (
 		<Text
 			{...textProps}
 			class={clsx(styles.squiggly, props.class)}
-			data-squiggle={squigglyProps.variant ?? "active"}
+			data-squiggle={props.variant ?? "active"}
 		>
 			{props.children}
 		</Text>

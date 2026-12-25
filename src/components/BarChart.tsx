@@ -1,14 +1,20 @@
-import { CachedFactory } from "cached-factory";
-import { type ActiveElement, Chart, LinearScale, Tooltip } from "chart.js";
-import { Bar, type ChartProps } from "solid-chartjs";
-import { onCleanup, onMount } from "solid-js";
+import {
+	BarController,
+	BarElement,
+	CategoryScale,
+	Chart,
+	type ChartData,
+	LinearScale,
+	Tooltip,
+} from "chart.js";
+import { onSettled } from "solid-js";
 
 import { chartAnimation } from "./chartAnimation";
 import { ChartFigure } from "./ChartFigure";
 
 export interface BarChartProps {
 	colors: string[];
-	data: NonNullable<ChartProps["data"]> & {
+	data: ChartData<"bar", number[], string> & {
 		datasets: [
 			{
 				data: number[];
@@ -28,73 +34,69 @@ const ticks = {
 export function BarChart(props: BarChartProps) {
 	let canvas!: HTMLCanvasElement;
 
-	onMount(() => {
+	onSettled(() => {
 		const controller = new AbortController();
 
-		Chart.register(LinearScale, Tooltip);
-		onCleanup(() => {
-			controller.abort();
+		Chart.register(
+			BarController,
+			BarElement,
+			CategoryScale,
+			LinearScale,
+			Tooltip,
+		);
+
+		const chart = new Chart(canvas, {
+			data: props.data,
+			options: {
+				animation: chartAnimation,
+				elements: {
+					bar: {
+						backgroundColor: ({ datasetIndex }) => props.colors[datasetIndex],
+					},
+				},
+				layout: {
+					padding: {
+						bottom: 20,
+					},
+				},
+				maintainAspectRatio: true,
+				responsive: true,
+				scales: {
+					x: {
+						stacked: true,
+						ticks,
+					},
+					y: {
+						stacked: true,
+						ticks,
+					},
+				},
+			},
+			type: "bar",
 		});
 
-		void followTheme(canvas, controller.signal);
-	});
+		void followTheme(chart, controller.signal);
 
-	// TODO: Fix reactivity reports added by recent eslint-plugin-solid version
-	/* eslint-disable solid/reactivity */
-	const dataLengthTotal = props.data.datasets.reduce(
-		(total, dataset) => total + dataset.data.length,
-		0,
-	);
-	const fractional = props.colors.length / dataLengthTotal;
-	let colorIndex = 0;
-	const elementColors = new CachedFactory(() => {
-		return props.colors[(colorIndex++ * fractional) | 0];
+		return () => {
+			controller.abort();
+			chart.destroy();
+		};
 	});
-	/* eslint-enable solid/reactivity */
 
 	return (
 		<ChartFigure title={props.title}>
-			<Bar
-				data={props.data}
-				options={{
-					animation: chartAnimation,
-					elements: {
-						bar: {
-							backgroundColor: ({ element }: ActiveElement) =>
-								elementColors.get(element),
-						},
-					},
-					layout: {
-						padding: {
-							bottom: 20,
-						},
-					},
-					maintainAspectRatio: true,
-					responsive: true,
-					scales: {
-						x: {
-							stacked: true,
-							ticks,
-						},
-						y: {
-							stacked: true,
-							ticks,
-						},
-					},
-				}}
-				ref={canvas}
-			/>
+			<canvas height={512} ref={canvas} width={512} />
 		</ChartFigure>
 	);
 }
 
-async function followTheme(canvas: HTMLCanvasElement, signal: AbortSignal) {
+async function followTheme(chart: Chart, signal: AbortSignal) {
 	// Reads from the document, so it can't be imported on the server
 	const { onTheme } = await import("~/scenery/theme");
 
 	if (!signal.aborted) {
 		onTheme(() => {
-			Chart.getChart(canvas)?.update("none");
+			chart.update("none");
 		}, signal);
 	}
 }

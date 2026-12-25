@@ -1,4 +1,4 @@
-import { onCleanup, onMount } from "solid-js";
+import { onSettled } from "solid-js";
 
 import type { VideoSize } from "./readVideoSize";
 
@@ -11,14 +11,14 @@ export interface LoopedVideoProps {
 export function LoopedVideo(props: LoopedVideoProps) {
 	let video!: HTMLVideoElement;
 
-	onMount(() => {
+	onSettled(() => {
 		const controller = new AbortController();
 
-		onCleanup(() => {
-			controller.abort();
-		});
-
 		void followMotion(video, controller.signal);
+
+		return () => {
+			controller.abort();
+		};
 	});
 
 	return (

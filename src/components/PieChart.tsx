@@ -1,12 +1,12 @@
 import {
-	type ActiveDataPoint,
 	ArcElement,
 	Chart,
+	type ChartData,
 	Colors,
+	PieController,
 	Tooltip,
 } from "chart.js";
-import { type ChartProps, Pie } from "solid-chartjs";
-import { For, onMount } from "solid-js";
+import { For, onSettled } from "solid-js";
 
 import { chartAnimation } from "./chartAnimation";
 import { ChartFigure } from "./ChartFigure";
@@ -14,7 +14,7 @@ import { Text } from "./Text";
 
 export interface PieChartProps {
 	colors: string[];
-	data: NonNullable<ChartProps["data"]> & {
+	data: ChartData<"pie", number[], string> & {
 		datasets: [
 			{
 				data: number[];
@@ -28,8 +28,34 @@ export interface PieChartProps {
 }
 
 export function PieChart(props: PieChartProps) {
-	onMount(() => {
-		Chart.register(ArcElement, Colors, Tooltip);
+	let canvas!: HTMLCanvasElement;
+
+	onSettled(() => {
+		Chart.register(ArcElement, Colors, PieController, Tooltip);
+
+		const chart = new Chart(canvas, {
+			data: props.data,
+			options: {
+				animation: chartAnimation,
+				elements: {
+					arc: {
+						backgroundColor: ({ dataIndex }) => props.colors[dataIndex],
+					},
+				},
+				layout: {
+					padding: {
+						bottom: 20,
+					},
+				},
+				maintainAspectRatio: true,
+				responsive: true,
+			},
+			type: "pie",
+		});
+
+		return () => {
+			chart.destroy();
+		};
 	});
 
 	return (
@@ -73,25 +99,7 @@ export function PieChart(props: PieChartProps) {
 			}
 			title={props.title}
 		>
-			<Pie
-				data={props.data}
-				options={{
-					animation: chartAnimation,
-					elements: {
-						arc: {
-							backgroundColor: ({ index }: ActiveDataPoint) =>
-								props.colors[index],
-						},
-					},
-					layout: {
-						padding: {
-							bottom: 20,
-						},
-					},
-					maintainAspectRatio: true,
-					responsive: true,
-				}}
-			/>
+			<canvas height={512} ref={canvas} width={512} />
 		</ChartFigure>
 	);
 }
