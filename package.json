@@ -94,7 +94,7 @@
 		"wrangler": "^4.165.0"
 	},
 	"devDependencies": {
-		"create-typescript-app": "2.89.0",
+		"create-typescript-app": "2.94.2",
 		"jiti": "2.7.0",
 		"pretty-quick": "4.2.2"
 	},

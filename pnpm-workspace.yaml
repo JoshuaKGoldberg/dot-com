@@ -3,6 +3,6 @@ allowBuilds:
   sharp: true
   workerd: true
 minimumReleaseAgeExclude:
-  - create-typescript-app@2.87.23
+  - create-typescript-app@2.94.2
 overrides:
   eslint-mdx>eslint-scope: ^9.1.3
