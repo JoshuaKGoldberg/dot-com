@@ -219,11 +219,11 @@ importers:
         specifier: ^9.0.0
         version: 9.1.0(supports-color@10.2.2)
       '@fontsource/newsreader':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.3
       '@fontsource/redaction':
-        specifier: ^5.3.0
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.1
       '@kobalte/core':
         specifier: ^2.1.2
         version: 2.1.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -1320,11 +1320,11 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/newsreader@5.3.1':
-    resolution: {integrity: sha512-J5p6/1kMOBRwz09Jg+7S2TI3nIe/zYrIIW9ZK1LA4Xm2onRR2vd5BYMoisQ3/jeu/i9bzbTuf6i8b6BJCrdRdw==}
+  '@fontsource/newsreader@6.0.3':
+    resolution: {integrity: sha512-L4SpksDdFNRPqofYF1ClmuHwef6qxcVYAHyXA5ijYIzy7UQVi6oxXA97UI8ZSMwRDOtNvr7X6+OrCUsPpDG/Og==}
 
-  '@fontsource/redaction@5.3.2':
-    resolution: {integrity: sha512-FIO4TEgGrqg+azffV7HinIaXIXlVue9VAyNPs5TyndMDiPm/unTwDgsNaIe4iJ8WN9CXVrhHge6YIvpubiISxA==}
+  '@fontsource/redaction@6.0.1':
+    resolution: {integrity: sha512-C1ASlhZ2zHfUwD/kuFv6skqktWJxG4BQxYv8b1xa2JiEnnIZjQPzS4ZR1mBhpWc7y1ygFWEA0IdcHu4u2HzNCg==}
 
   '@gar/promise-retry@1.0.3':
     resolution: {integrity: sha512-GmzA9ckNokPypTg10pgpeHNQe7ph+iIKKmhKu3Ob9ANkswreCx7R3cKmY781K8QK3AqVL3xVh9A42JvIAbkkSA==}
@@ -7493,9 +7493,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/newsreader@5.3.1': {}
+  '@fontsource/newsreader@6.0.3': {}
 
-  '@fontsource/redaction@5.3.2': {}
+  '@fontsource/redaction@6.0.1': {}
 
   '@gar/promise-retry@1.0.3': {}
 
