@@ -81,7 +81,7 @@
 		"prettier-plugin-packagejson": "^3.0.2",
 		"prettier-plugin-padding-lines": "^0.1.0",
 		"prettier-plugin-sentences-per-line": "^0.2.5",
-		"prettier-plugin-sh": "^0.20.0",
+		"prettier-plugin-sh": "^0.21.0",
 		"reading-time": "2.0.0-1",
 		"remark-frontmatter": "^5.0.0",
 		"remark-gfm": "^4.0.1",
